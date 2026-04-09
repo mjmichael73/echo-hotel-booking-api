@@ -1,0 +1,1140 @@
+basePath: /api/v1
+definitions:
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.AuthResponse:
+    properties:
+      expires_at:
+        type: integer
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UserResponse'
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingPage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingResponse'
+        type: array
+      meta:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.PaginatedMeta'
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingResponse:
+    properties:
+      check_in_date:
+        type: string
+      check_out_date:
+        type: string
+      created_at:
+        type: string
+      guest_count:
+        type: integer
+      hotel:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelSummary'
+      hotel_id:
+        type: string
+      id:
+        type: string
+      room:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+      room_id:
+        type: string
+      special_requests:
+        type: string
+      status:
+        type: string
+      total_price:
+        type: number
+      user:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UserSummary'
+      user_id:
+        type: string
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateBookingRequest:
+    properties:
+      check_in_date:
+        type: string
+      check_out_date:
+        type: string
+      guest_count:
+        type: integer
+      room_id:
+        type: string
+      special_requests:
+        maxLength: 1000
+        type: string
+    required:
+    - check_in_date
+    - check_out_date
+    - guest_count
+    - room_id
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateHotelRequest:
+    properties:
+      address:
+        maxLength: 500
+        type: string
+      amenities:
+        type: string
+      city:
+        maxLength: 100
+        type: string
+      country:
+        maxLength: 100
+        type: string
+      description:
+        maxLength: 2000
+        type: string
+      images:
+        type: string
+      name:
+        maxLength: 255
+        minLength: 2
+        type: string
+      rating:
+        maximum: 5
+        minimum: 0
+        type: number
+    required:
+    - address
+    - city
+    - country
+    - name
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateRoomRequest:
+    properties:
+      amenities:
+        type: string
+      capacity:
+        maximum: 10
+        type: integer
+      description:
+        maxLength: 1000
+        type: string
+      images:
+        type: string
+      price_per_night:
+        type: number
+      room_number:
+        maxLength: 20
+        type: string
+      room_type:
+        enum:
+        - single
+        - double
+        - suite
+        - deluxe
+        - family
+        - executive
+        type: string
+    required:
+    - capacity
+    - price_per_night
+    - room_number
+    - room_type
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelPage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse'
+        type: array
+      meta:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.PaginatedMeta'
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse:
+    properties:
+      address:
+        type: string
+      amenities:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      images:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      rating:
+        type: number
+      rooms:
+        items:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+        type: array
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelSummary:
+    properties:
+      city:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.PaginatedMeta:
+    properties:
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomPage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+        type: array
+      meta:
+        $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.PaginatedMeta'
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse:
+    properties:
+      amenities:
+        type: string
+      capacity:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      hotel_id:
+        type: string
+      id:
+        type: string
+      images:
+        type: string
+      is_available:
+        type: boolean
+      price_per_night:
+        type: number
+      room_number:
+        type: string
+      room_type:
+        type: string
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.SignupRequest:
+    properties:
+      email:
+        type: string
+      first_name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      last_name:
+        maxLength: 100
+        type: string
+      password:
+        minLength: 6
+        type: string
+      phone:
+        maxLength: 20
+        type: string
+    required:
+    - email
+    - first_name
+    - password
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UpdateHotelRequest:
+    properties:
+      address:
+        maxLength: 500
+        type: string
+      amenities:
+        type: string
+      city:
+        maxLength: 100
+        type: string
+      country:
+        maxLength: 100
+        type: string
+      description:
+        maxLength: 2000
+        type: string
+      images:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        maxLength: 255
+        minLength: 2
+        type: string
+      rating:
+        maximum: 5
+        minimum: 0
+        type: number
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UpdateRoomRequest:
+    properties:
+      amenities:
+        type: string
+      capacity:
+        maximum: 10
+        type: integer
+      description:
+        maxLength: 1000
+        type: string
+      images:
+        type: string
+      is_available:
+        type: boolean
+      price_per_night:
+        type: number
+      room_number:
+        maxLength: 20
+        type: string
+      room_type:
+        enum:
+        - single
+        - double
+        - suite
+        - deluxe
+        - family
+        - executive
+        type: string
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      last_name:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+    type: object
+  github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UserSummary:
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+    type: object
+  internal_delivery_http_handler.ErrorPayload:
+    properties:
+      details:
+        additionalProperties: true
+        type: object
+      error:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    name: API Support
+  description: 'REST API for hotel search, room availability, customer bookings, and
+    admin hotel/room management. Customer and admin JWT routes expect `Authorization:
+    Bearer <token>`.'
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  title: Echo Hotel Booking API
+  version: "1.0"
+paths:
+  /admin/bookings:
+    get:
+      parameters:
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingPage'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: List bookings (admin)
+      tags:
+      - admin-bookings
+  /admin/bookings/{id}:
+    get:
+      parameters:
+      - description: Booking ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Get booking (admin)
+      tags:
+      - admin-bookings
+  /admin/hotels:
+    get:
+      parameters:
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelPage'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: List hotels (admin)
+      tags:
+      - admin-hotels
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Hotel
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateHotelRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Create hotel
+      tags:
+      - admin-hotels
+  /admin/hotels/{hotelID}/rooms:
+    get:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: hotelID
+        required: true
+        type: string
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomPage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: List rooms by hotel (admin)
+      tags:
+      - admin-rooms
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: hotelID
+        required: true
+        type: string
+      - description: Room
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateRoomRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Create room
+      tags:
+      - admin-rooms
+  /admin/hotels/{id}:
+    delete:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Delete hotel
+      tags:
+      - admin-hotels
+    get:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: When true, embed rooms in the response
+        in: query
+        name: include_rooms
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Get hotel (admin)
+      tags:
+      - admin-hotels
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UpdateHotelRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Update hotel
+      tags:
+      - admin-hotels
+  /admin/rooms/{id}:
+    delete:
+      parameters:
+      - description: Room ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Delete room
+      tags:
+      - admin-rooms
+    get:
+      parameters:
+      - description: Room ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Get room (admin)
+      tags:
+      - admin-rooms
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Room ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.UpdateRoomRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Update room
+      tags:
+      - admin-rooms
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: Log in
+      tags:
+      - auth
+  /auth/signup:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Registration
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.SignupRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: Sign up
+      tags:
+      - auth
+  /bookings:
+    get:
+      parameters:
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingPage'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: My bookings
+      tags:
+      - bookings
+    post:
+      consumes:
+      - application/json
+      description: User must be authenticated; user id is taken from the JWT.
+      parameters:
+      - description: Booking
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.CreateBookingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.BookingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      security:
+      - BearerAuth: []
+      summary: Create booking
+      tags:
+      - bookings
+  /health:
+    get:
+      description: Liveness/readiness probe for the API process
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - system
+  /hotels:
+    get:
+      parameters:
+      - description: Filter by city
+        in: query
+        name: city
+        type: string
+      - description: Filter by country
+        in: query
+        name: country
+        type: string
+      - description: Minimum rating
+        in: query
+        name: min_rating
+        type: number
+      - description: Maximum rating
+        in: query
+        name: max_rating
+        type: number
+      - description: Minimum nightly room price
+        in: query
+        name: min_price
+        type: number
+      - description: Maximum nightly room price
+        in: query
+        name: max_price
+        type: number
+      - description: Search term
+        in: query
+        name: search
+        type: string
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelPage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: Search hotels
+      tags:
+      - hotels
+  /hotels/{id}:
+    get:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.HotelResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: Get hotel
+      tags:
+      - hotels
+  /hotels/{id}/rooms:
+    get:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomPage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: List hotel rooms
+      tags:
+      - hotels
+  /hotels/{id}/rooms/available:
+    get:
+      parameters:
+      - description: Hotel ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Check-in date (YYYY-MM-DD)
+        in: query
+        name: check_in
+        required: true
+        type: string
+      - description: Check-out date (YYYY-MM-DD)
+        in: query
+        name: check_out
+        required: true
+        type: string
+      - default: 1
+        description: Page (1-based)
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_mjmichael73_echo-hotel-booking-api_internal_application_dto.RoomPage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_delivery_http_handler.ErrorPayload'
+      summary: List available rooms
+      tags:
+      - hotels
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: 'JWT. Value: "Bearer " followed by the token from POST /auth/login
+      or /auth/signup.'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

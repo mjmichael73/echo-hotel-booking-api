@@ -1,4 +1,21 @@
 // cmd/api/main.go
+// @title Echo Hotel Booking API
+// @version 1.0
+// @description REST API for hotel search, room availability, customer bookings, and admin hotel/room management. Customer and admin JWT routes expect `Authorization: Bearer <token>`.
+// @BasePath /api/v1
+
+// @contact.name API Support
+
+// @license.name MIT
+// @license.url https://opensource.org/licenses/MIT
+
+// @host localhost:8080
+// @schemes http https
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description JWT. Value: "Bearer " followed by the token from POST /auth/login or /auth/signup.
 package main
 
 import (
@@ -16,6 +33,8 @@ import (
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/infrastructure/jwt"
 	infrarepo "github.com/mjmichael73/echo-hotel-booking-api/internal/infrastructure/repository"
 	httpapi "github.com/mjmichael73/echo-hotel-booking-api/internal/delivery/http"
+
+	_ "github.com/mjmichael73/echo-hotel-booking-api/docs/swagger"
 )
 
 func main() {

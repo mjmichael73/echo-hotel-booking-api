@@ -20,7 +20,21 @@ func NewRoomHandler(rooms *application.RoomService) *RoomHandler {
 	return &RoomHandler{rooms: rooms}
 }
 
-// CreateAdmin POST /admin/hotels/:hotelID/rooms
+// CreateAdmin adds a room to a hotel (admin).
+//
+// @Security BearerAuth
+// @Summary Create room
+// @Tags admin-rooms
+// @Accept json
+// @Produce json
+// @Param hotelID path string true "Hotel ID" format(uuid)
+// @Param body body dto.CreateRoomRequest true "Room"
+// @Success 201 {object} dto.RoomResponse
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/hotels/{hotelID}/rooms [post]
 func (h *RoomHandler) CreateAdmin(c *echo.Context) error {
 	hotelID, err := parseUUIDParam(c, "hotelID")
 	if err != nil {
@@ -40,7 +54,21 @@ func (h *RoomHandler) CreateAdmin(c *echo.Context) error {
 	return c.JSON(http.StatusCreated, dto.RoomFromEntity(room))
 }
 
-// ListByHotelAdmin GET /admin/hotels/:hotelID/rooms
+// ListByHotelAdmin lists rooms for one hotel (admin).
+//
+// @Security BearerAuth
+// @Summary List rooms by hotel (admin)
+// @Tags admin-rooms
+// @Produce json
+// @Param hotelID path string true "Hotel ID" format(uuid)
+// @Param page query int false "Page (1-based)" default(1)
+// @Param page_size query int false "Items per page" default(20)
+// @Success 200 {object} dto.RoomPage
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/hotels/{hotelID}/rooms [get]
 func (h *RoomHandler) ListByHotelAdmin(c *echo.Context) error {
 	hotelID, err := parseUUIDParam(c, "hotelID")
 	if err != nil {
@@ -54,7 +82,19 @@ func (h *RoomHandler) ListByHotelAdmin(c *echo.Context) error {
 	return JSONPaginated(c, http.StatusOK, dto.RoomPointersToResponse(list), page, pageSize, total)
 }
 
-// GetAdmin GET /admin/rooms/:id
+// GetAdmin returns one room (admin).
+//
+// @Security BearerAuth
+// @Summary Get room (admin)
+// @Tags admin-rooms
+// @Produce json
+// @Param id path string true "Room ID" format(uuid)
+// @Success 200 {object} dto.RoomResponse
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/rooms/{id} [get]
 func (h *RoomHandler) GetAdmin(c *echo.Context) error {
 	id, err := parseUUIDParam(c, "id")
 	if err != nil {
@@ -67,7 +107,21 @@ func (h *RoomHandler) GetAdmin(c *echo.Context) error {
 	return c.JSON(http.StatusOK, dto.RoomFromEntity(room))
 }
 
-// UpdateAdmin PUT /admin/rooms/:id
+// UpdateAdmin updates a room (admin).
+//
+// @Security BearerAuth
+// @Summary Update room
+// @Tags admin-rooms
+// @Accept json
+// @Produce json
+// @Param id path string true "Room ID" format(uuid)
+// @Param body body dto.UpdateRoomRequest true "Fields to update"
+// @Success 200 {object} dto.RoomResponse
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/rooms/{id} [put]
 func (h *RoomHandler) UpdateAdmin(c *echo.Context) error {
 	id, err := parseUUIDParam(c, "id")
 	if err != nil {
@@ -87,7 +141,18 @@ func (h *RoomHandler) UpdateAdmin(c *echo.Context) error {
 	return c.JSON(http.StatusOK, dto.RoomFromEntity(room))
 }
 
-// DeleteAdmin DELETE /admin/rooms/:id
+// DeleteAdmin deletes a room (admin).
+//
+// @Security BearerAuth
+// @Summary Delete room
+// @Tags admin-rooms
+// @Param id path string true "Room ID" format(uuid)
+// @Success 204
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/rooms/{id} [delete]
 func (h *RoomHandler) DeleteAdmin(c *echo.Context) error {
 	id, err := parseUUIDParam(c, "id")
 	if err != nil {

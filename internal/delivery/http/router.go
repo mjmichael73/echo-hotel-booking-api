@@ -6,6 +6,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
+	echoSwagger "github.com/swaggo/echo-swagger/v2"
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/port"
@@ -37,11 +38,11 @@ func Register(e *echo.Echo, d Deps) {
 		AllowHeaders: []string{echo.HeaderOrigin, echo.HeaderContentType, echo.HeaderAccept, echo.HeaderAuthorization},
 	}))
 
+	e.GET("/swagger/*", echoSwagger.WrapHandler)
+
 	v1 := e.Group("/api/v1")
 
-	v1.GET("/health", func(c *echo.Context) error {
-		return c.JSON(http.StatusOK, map[string]string{"status": "ok"})
-	})
+	v1.GET("/health", httputil.Health)
 
 	authH := httputil.NewAuthHandler(d.Auth)
 	v1.POST("/auth/login", authH.Login)

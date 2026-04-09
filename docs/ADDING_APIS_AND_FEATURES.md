@@ -147,9 +147,9 @@ Example: adding `Review` for hotels.
 
 ### Step 9 — Run checks
 
-- `go test ./...`
-- `make build`
-- Start API with Postgres (e.g. `make docker-up`) and hit the new routes.
+- `make test`
+- `make build` (api Docker image)
+- Start API with Postgres (`make up`) and hit the new routes.
 
 ---
 
@@ -176,9 +176,9 @@ Example: adding `Review` for hotels.
 
 | Command | Purpose |
 |---------|---------|
-| `make build` | Build `bin/api`. |
-| `make test` | Unit tests. |
-| `make test-integration` | Integration tests (Docker). |
-| `make docker-up` | API + Postgres via Compose. |
+| `make up` | API + Postgres via Compose (detached). |
+| `make build` | Build api image only. |
+| `make test` | Unit tests (Go inside Compose `tools` profile). |
+| `make test-integration` | Integration tests (tools container + host Docker socket). |
 
 Base URL for v1 APIs: `/api/v1` (see `router.go`).

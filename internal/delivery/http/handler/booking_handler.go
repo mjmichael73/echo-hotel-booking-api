@@ -34,7 +34,21 @@ func userIDFromJWT(c *echo.Context) (uuid.UUID, error) {
 	return uid, nil
 }
 
-// Create POST /bookings
+// Create creates a booking for the authenticated user.
+//
+// @Security BearerAuth
+// @Summary Create booking
+// @Description User must be authenticated; user id is taken from the JWT.
+// @Tags bookings
+// @Accept json
+// @Produce json
+// @Param body body dto.CreateBookingRequest true "Booking"
+// @Success 201 {object} dto.BookingResponse
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Failure 409 {object} ErrorPayload
+// @Router /bookings [post]
 func (h *BookingHandler) Create(c *echo.Context) error {
 	userID, err := userIDFromJWT(c)
 	if err != nil {
@@ -54,7 +68,17 @@ func (h *BookingHandler) Create(c *echo.Context) error {
 	return c.JSON(http.StatusCreated, dto.BookingFromEntity(b))
 }
 
-// MyBookings GET /bookings
+// MyBookings lists bookings for the authenticated user.
+//
+// @Security BearerAuth
+// @Summary My bookings
+// @Tags bookings
+// @Produce json
+// @Param page query int false "Page (1-based)" default(1)
+// @Param page_size query int false "Items per page" default(20)
+// @Success 200 {object} dto.BookingPage
+// @Failure 401 {object} ErrorPayload
+// @Router /bookings [get]
 func (h *BookingHandler) MyBookings(c *echo.Context) error {
 	userID, err := userIDFromJWT(c)
 	if err != nil {
@@ -68,7 +92,18 @@ func (h *BookingHandler) MyBookings(c *echo.Context) error {
 	return JSONPaginated(c, http.StatusOK, dto.BookingsFromEntities(list), page, pageSize, total)
 }
 
-// AdminList GET /admin/bookings
+// AdminList lists all bookings (admin).
+//
+// @Security BearerAuth
+// @Summary List bookings (admin)
+// @Tags admin-bookings
+// @Produce json
+// @Param page query int false "Page (1-based)" default(1)
+// @Param page_size query int false "Items per page" default(20)
+// @Success 200 {object} dto.BookingPage
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Router /admin/bookings [get]
 func (h *BookingHandler) AdminList(c *echo.Context) error {
 	page, pageSize := queryPage(c, 1, 20)
 	list, total, err := h.bookings.AdminList(c.Request().Context(), page, pageSize)
@@ -78,7 +113,19 @@ func (h *BookingHandler) AdminList(c *echo.Context) error {
 	return JSONPaginated(c, http.StatusOK, dto.BookingsFromEntities(list), page, pageSize, total)
 }
 
-// AdminGet GET /admin/bookings/:id
+// AdminGet returns one booking with related user/room/hotel (admin).
+//
+// @Security BearerAuth
+// @Summary Get booking (admin)
+// @Tags admin-bookings
+// @Produce json
+// @Param id path string true "Booking ID" format(uuid)
+// @Success 200 {object} dto.BookingResponse
+// @Failure 400 {object} ErrorPayload
+// @Failure 401 {object} ErrorPayload
+// @Failure 403 {object} ErrorPayload
+// @Failure 404 {object} ErrorPayload
+// @Router /admin/bookings/{id} [get]
 func (h *BookingHandler) AdminGet(c *echo.Context) error {
 	id, err := parseUUIDParam(c, "id")
 	if err != nil {
