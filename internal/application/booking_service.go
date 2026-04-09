@@ -9,24 +9,24 @@ import (
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/dto"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
 const dateLayout = "2006-01-02"
 
 // BookingService handles reservations
 type BookingService struct {
-	bookings repository.BookingRepository
-	rooms    repository.RoomRepository
-	hotels   repository.HotelRepository
+	bookings ports.BookingRepository
+	rooms    ports.RoomRepository
+	hotels   ports.HotelRepository
 }
 
 // NewBookingService constructs BookingService
 func NewBookingService(
-	bookings repository.BookingRepository,
-	rooms repository.RoomRepository,
-	hotels repository.HotelRepository,
+	bookings ports.BookingRepository,
+	rooms ports.RoomRepository,
+	hotels ports.HotelRepository,
 ) *BookingService {
 	return &BookingService{
 		bookings: bookings,

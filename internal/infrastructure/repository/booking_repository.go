@@ -10,17 +10,17 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
-// bookingRepository implements repository.BookingRepository
+// bookingRepository implements ports.BookingRepository
 type bookingRepository struct {
 	db *gorm.DB
 }
 
 // NewBookingRepository creates a new booking repository
-func NewBookingRepository(db *gorm.DB) repository.BookingRepository {
+func NewBookingRepository(db *gorm.DB) ports.BookingRepository {
 	return &bookingRepository{db: db}
 }
 
@@ -168,7 +168,7 @@ func (r *bookingRepository) ListByHotelID(ctx context.Context, hotelID uuid.UUID
 }
 
 // Search searches bookings with filters
-func (r *bookingRepository) Search(ctx context.Context, filter repository.BookingFilter, offset, limit int) ([]*entity.Booking, int64, error) {
+func (r *bookingRepository) Search(ctx context.Context, filter ports.BookingFilter, offset, limit int) ([]*entity.Booking, int64, error) {
 	var bookings []*entity.Booking
 	var total int64
 

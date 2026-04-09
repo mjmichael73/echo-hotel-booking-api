@@ -9,18 +9,18 @@ import (
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/dto"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
 // RoomService coordinates room operations
 type RoomService struct {
-	rooms  repository.RoomRepository
-	hotels repository.HotelRepository
+	rooms  ports.RoomRepository
+	hotels ports.HotelRepository
 }
 
 // NewRoomService constructs RoomService
-func NewRoomService(rooms repository.RoomRepository, hotels repository.HotelRepository) *RoomService {
+func NewRoomService(rooms ports.RoomRepository, hotels ports.HotelRepository) *RoomService {
 	return &RoomService{rooms: rooms, hotels: hotels}
 }
 

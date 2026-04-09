@@ -9,17 +9,17 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
-// userRepository implements repository.UserRepository
+// userRepository implements ports.UserRepository
 type userRepository struct {
 	db *gorm.DB
 }
 
 // NewUserRepository creates a new user repository
-func NewUserRepository(db *gorm.DB) repository.UserRepository {
+func NewUserRepository(db *gorm.DB) ports.UserRepository {
 	return &userRepository{db: db}
 }
 

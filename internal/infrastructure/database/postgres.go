@@ -7,7 +7,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/mjmichael73/echo-hotel-booking-api/configs"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/config"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -20,7 +20,7 @@ type Database struct {
 }
 
 // NewPostgresDB creates a new PostgreSQL database connection
-func NewPostgresDB(cfg *configs.DatabaseConfig) (*Database, error) {
+func NewPostgresDB(cfg *config.DatabaseConfig) (*Database, error) {
 	dsn := cfg.GetDSN()
 
 	// Configure GORM logger

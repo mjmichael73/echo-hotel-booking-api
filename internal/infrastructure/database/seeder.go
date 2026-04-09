@@ -5,18 +5,18 @@ import (
 	"context"
 	"log"
 
-	"github.com/mjmichael73/echo-hotel-booking-api/configs"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/config"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
 )
 
 // Seeder handles database seeding
 type Seeder struct {
 	db     *Database
-	config *configs.Config
+	config *config.Config
 }
 
 // NewSeeder creates a new seeder
-func NewSeeder(db *Database, config *configs.Config) *Seeder {
+func NewSeeder(db *Database, config *config.Config) *Seeder {
 	return &Seeder{
 		db:     db,
 		config: config,

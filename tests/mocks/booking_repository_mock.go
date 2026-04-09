@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
 	"github.com/stretchr/testify/mock"
 )
 
@@ -62,7 +62,7 @@ func (m *MockBookingRepository) ListByHotelID(ctx context.Context, hotelID uuid.
 	return args.Get(0).([]*entity.Booking), args.Get(1).(int64), args.Error(2)
 }
 
-func (m *MockBookingRepository) Search(ctx context.Context, filter repository.BookingFilter, offset, limit int) ([]*entity.Booking, int64, error) {
+func (m *MockBookingRepository) Search(ctx context.Context, filter ports.BookingFilter, offset, limit int) ([]*entity.Booking, int64, error) {
 	args := m.Called(ctx, filter, offset, limit)
 	return args.Get(0).([]*entity.Booking), args.Get(1).(int64), args.Error(2)
 }

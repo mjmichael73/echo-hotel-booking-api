@@ -22,10 +22,3 @@ type AuthResponse struct {
 	ExpiresAt int64        `json:"expires_at"`
 	User      UserResponse `json:"user"`
 }
-
-// TokenClaims represents JWT token claims
-type TokenClaims struct {
-	UserID string `json:"user_id"`
-	Email  string `json:"email"`
-	Role   string `json:"role"`
-}

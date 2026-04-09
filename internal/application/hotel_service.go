@@ -8,24 +8,24 @@ import (
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/dto"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
 // HotelService coordinates hotel use cases
 type HotelService struct {
-	hotels repository.HotelRepository
+	hotels ports.HotelRepository
 }
 
 // NewHotelService constructs HotelService
-func NewHotelService(hotels repository.HotelRepository) *HotelService {
+func NewHotelService(hotels ports.HotelRepository) *HotelService {
 	return &HotelService{hotels: hotels}
 }
 
 // SearchPublic lists active hotels with filters (for guests)
 func (s *HotelService) SearchPublic(ctx context.Context, req dto.HotelSearchRequest) ([]*entity.Hotel, int64, error) {
 	active := true
-	filter := repository.HotelFilter{
+	filter := ports.HotelFilter{
 		City:       req.City,
 		Country:    req.Country,
 		MinRating:  req.MinRating,

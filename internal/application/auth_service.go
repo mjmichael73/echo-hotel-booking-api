@@ -6,20 +6,20 @@ import (
 	"time"
 
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/dto"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/application/port"
 	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/entity"
-	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/repository"
-	jwtsvc "github.com/mjmichael73/echo-hotel-booking-api/internal/infrastructure/jwt"
-	apperrors "github.com/mjmichael73/echo-hotel-booking-api/pkg/errors"
+	"github.com/mjmichael73/echo-hotel-booking-api/internal/domain/ports"
+	apperrors "github.com/mjmichael73/echo-hotel-booking-api/internal/shared/apperrors"
 )
 
 // AuthService handles login and user registration
 type AuthService struct {
-	users  repository.UserRepository
-	tokens *jwtsvc.TokenService
+	users  ports.UserRepository
+	tokens port.TokenService
 }
 
 // NewAuthService builds AuthService
-func NewAuthService(users repository.UserRepository, tokens *jwtsvc.TokenService) *AuthService {
+func NewAuthService(users ports.UserRepository, tokens port.TokenService) *AuthService {
 	return &AuthService{users: users, tokens: tokens}
 }
 
