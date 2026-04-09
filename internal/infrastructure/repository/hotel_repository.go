@@ -144,6 +144,17 @@ func (r *hotelRepository) Search(ctx context.Context, filter repository.HotelFil
 		)
 	}
 
+	if filter.MinPrice > 0 || filter.MaxPrice > 0 {
+		sub := r.db.WithContext(ctx).Model(&entity.Room{}).Select("DISTINCT hotel_id").Where("deleted_at IS NULL")
+		if filter.MinPrice > 0 {
+			sub = sub.Where("price_per_night >= ?", filter.MinPrice)
+		}
+		if filter.MaxPrice > 0 {
+			sub = sub.Where("price_per_night <= ?", filter.MaxPrice)
+		}
+		query = query.Where("id IN (?)", sub)
+	}
+
 	// Get total count
 	if err := query.Count(&total).Error; err != nil {
 		return nil, 0, apperrors.NewInternalError(err)
