@@ -82,3 +82,28 @@ func TestWithDetails(t *testing.T) {
 
 	assert.Equal(t, details, err.Details)
 }
+
+func TestNewForbiddenConflictInternalValidation(t *testing.T) {
+	f := NewForbiddenError("")
+	assert.Equal(t, http.StatusForbidden, f.StatusCode)
+	assert.Equal(t, "access forbidden", f.Message)
+
+	c := NewConflictError("dup")
+	assert.Equal(t, http.StatusConflict, c.StatusCode)
+
+	in := NewInternalError(stderrors.New("x"))
+	assert.Equal(t, http.StatusInternalServerError, in.StatusCode)
+
+	v := NewValidationError("bad", map[string]interface{}{"k": "v"})
+	assert.Equal(t, http.StatusBadRequest, v.StatusCode)
+	assert.NotNil(t, v.Details)
+}
+
+func TestIsUnauthorized(t *testing.T) {
+	assert.True(t, IsUnauthorized(NewUnauthorizedError("x")))
+	assert.False(t, IsUnauthorized(NewNotFoundError("r")))
+}
+
+func TestGetStatusCode_AppError(t *testing.T) {
+	assert.Equal(t, http.StatusTeapot, GetStatusCode(NewAppError(stderrors.New("e"), "msg", http.StatusTeapot)))
+}
